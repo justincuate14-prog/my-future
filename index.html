@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Coding Quiz Game</title>
+
+<style>
+    body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background: linear-gradient(135deg, #ffb6f9, #91c8ff);
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        color: #000;
+        text-align: center;
+    }
+
+    #container {
+        width: 90%;
+        max-width: 500px;
+        background: rgba(255, 255, 255, 0.2);
+        padding: 25px;
+        border-radius: 18px;
+        backdrop-filter: blur(10px);
+        box-shadow: 0 0 20px rgba(0,0,0,0.2);
+    }
+
+    button {
+        width: 100%;
+        padding: 15px;
+        margin-top: 12px;
+        font-size: 18px;
+        border-radius: 12px;
+        border: none;
+        cursor: pointer;
+        background: white;
+        font-weight: bold;
+    }
+
+    button:hover {
+        opacity: 0.8;
+    }
+</style>
+</head>
+<body>
+
+<div id="container">
+    <h2 id="text">welcome unknown</h2>
+    <button onclick="beginGame()">Begin Game</button>
+</div>
+
+<script>
+    function setPage(text, buttons) {
+        const container = document.getElementById("container");
+        container.innerHTML = `<h2>${text}</h2>`;
+        buttons.forEach(b => {
+            container.innerHTML += `<button onclick="${b.action}">${b.label}</button>`;
+        });
+    }
+
+    function beginGame() {
+        setPage("Choose one", [
+            {label: "Chicken Nuggets", action: "yum()"},
+            {label: "Lemon Lime Chicken Wings", action: "yum()"}
+        ]);
+    }
+
+    function yum() {
+        setPage("GOOD JOB YUM", [
+            {label: "Continue", action: "musicQuestion()"}
+        ]);
+    }
+
+    function musicQuestion() {
+        setPage("Remember what was the first music u sent me?", [
+            {label: "Diet Mountain Dew", action: "correctMusic()"},
+            {label: "Message Man", action: "beginGame()"}
+        ]);
+    }
+
+    function correctMusic() {
+        setPage("GOOD JOB HEHE", [
+            {label: "Continue", action: "favQuestion()"}
+        ]);
+    }
+
+    function favQuestion() {
+        setPage("What is ur fav?", [
+            {label: "Cake Pop", action: "favWrong()"},
+            {label: "Ice Cream", action: "favWrong()"},
+            {label: "Strawberry :)", action: "favStrawberry()"}
+        ]);
+    }
+
+    function favStrawberry() {
+        setPage("you choose this thank you also wanna know a secret", [
+            {label: "Yes", action: "secret()"},
+            {label: "No", action: "favQuestion()"}
+        ]);
+    }
+
+    function secret() {
+        setPage("You know I’ve always cared about you and i appreciate you a lot and you’ve always meant something to me that's why ur special to me.", [
+            {label: "Back", action: "favQuestion()"}
+        ]);
+    }
+
+    function favWrong() {
+        setPage("2 more left", [
+            {label: "Continue", action: "favPart()"}
+        ]);
+    }
+
+    function favPart() {
+        setPage("Guess my fav part about you", [
+            {label: "Ur laugh", action: "wrongPart()"},
+            {label: "Ur smile", action: "wrongPart()"},
+            {label: "Everything", action: "rightPart()"}
+        ]);
+    }
+
+    function wrongPart() {
+        setPage("No it's everything", [
+            {label: "Back", action: "favPart()"}
+        ]);
+    }
+
+    function rightPart() {
+        setPage("Yep you are right good job", [
+            {label: "Continue", action: "finalMessage()"}
+        ]);
+    }
+
+    function finalMessage() {
+        setPage("Well this is the last one And I hope somewhere in the game you saw the strawberry page I made this just for you Shaniya (my girl) and i know it’s simple but I put real thought into it and i hope it made you smile even a little", [
+            {label: "Continue", action: "heartQuestion()"}
+        ]);
+    }
+
+    function heartQuestion() {
+        setPage("What do you think my heart wants right now?", [
+            {label: "Nothing", action: "heartWrong()"},
+            {label: "To move on", action: "heartWrong()"},
+            {label: "To try again to be with you", action: "heartRight()"}
+        ]);
+    }
+
+    function heartWrong() {
+        heartQuestion();
+    }
+
+    function heartRight() {
+        setPage("thank for taking time to try this and i miss u <3", [
+            {label: "Try Again", action: "beginGame()"},
+            {label: "Exit", action: "setPage('Goodbye', [])"}
+        ]);
+    }
+</script>
+
+</body>
+</html>
